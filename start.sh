@@ -55,7 +55,7 @@ echo "Configure your router's DHCP to hand out $LISTEN_IP as the DNS server for 
 
 mkdir -p /etc/dnsmasq.d
 
-# Serve /etc/hosts without NC_DOMAIN entries, as NC_DOMAIN is resolved via host-record below.
+# Serve /etc/hosts without NC_DOMAIN entries, as they would take precedence over the address= entry below.
 while read -r -a fields; do
     # Copy the line unless NC_DOMAIN is one of its hostnames (fields after the IP, matched as a whole name).
     if [[ " ${fields[*]:1} " != *" $NC_DOMAIN "* ]]; then
